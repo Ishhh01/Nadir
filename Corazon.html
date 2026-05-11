@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Corazón Multilingüe - Nadir</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            flex-direction: column; /* Para acomodar el botón arriba */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Contenedor del botón */
+        .controls {
+            position: absolute;
+            top: 20px;
+            z-index: 100;
+        }
+
+        button {
+            background: transparent;
+            color: #ff69b4;
+            border: 2px solid #ff69b4;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+
+        button:hover {
+            background: #ff69b4;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+        }
+
+        .container {
+            position: relative;
+            transform-style: preserve-3d;
+            width: 500px;
+            height: 500px;
+        }
+
+        .center-name {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff69b4;
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .i_love_word {
+            color: #ff69b4;
+            font-size: 1.1rem;
+            position: absolute;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #ffb6c1;
+            opacity: 0;
+            animation: heart-anim 4s infinite linear;
+            transition: all 0.5s ease; /* Transición suave al cambiar texto */
+        }
+
+        @keyframes heart-anim {
+            0% { opacity: 0; transform: translate3d(0, 0, 0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translate3d(0, -100px, 50px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button onclick="changeLanguage()">Cambiar Idioma 🌍</button>
+    </div>
+
+    <div class="container" id="heart-container">
+        <div class="center-name">NADIR❤️</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('heart-container');
+        const totalWords = 120;
+        
+        // Lista de idiomas
+        const languages = [
+            "I love you",      // Inglés
+            "Te amo",          // Español
+            "Je t'aime",       // Francés
+            "Ich liebe dich",  // Alemán
+            "Ti amo",          // Italiano
+            "Eu te amo",       // Portugués
+            "愛してます",       // Japonés
+            "사랑해요",        // Coreano
+            "Avy jorrāelan",  // Alto valyrio
+            "Jeg elsker deg", // Noruego
+            "T´estimo", // Catalan
+            "Kuyaykim", // Quechua
+
+
+        ];
+        
+        let currentLangIndex = 0;
+        const wordsArray = [];
+
+        // Crear las palabras inicialmente
+        for (let i = 0; i < totalWords; i++) {
+            const word = document.createElement('div');
+            word.className = 'i_love_word';
+            word.innerText = languages[currentLangIndex];
+
+            const t = (i / totalWords) * 2 * Math.PI;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+            const posX = x * 16 + 250; 
+            const posY = y * 16 + 250;
+
+            word.style.left = `${posX}px`;
+            word.style.top = `${posY}px`;
+            word.style.animationDelay = `${Math.random() * 4}s`;
+
+            container.appendChild(word);
+            wordsArray.push(word); // Las guardamos en un array para editarlas luego
+        }
+
+        // Función para cambiar el idioma
+        function changeLanguage() {
+            currentLangIndex = (currentLangIndex + 1) % languages.length;
+            
+            wordsArray.forEach((wordElement) => {
+                // Aplicamos un pequeño efecto de escala al cambiar
+                wordElement.style.transform += " scale(1.2)";
+                
+                setTimeout(() => {
+                    wordElement.innerText = languages[currentLangIndex];
+                    wordElement.style.transform = wordElement.style.transform.replace(" scale(1.2)", "");
+                }, 200);
+            });
+        }
+    </script>
+</body>
+</html>
